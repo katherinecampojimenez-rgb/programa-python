@@ -1,0 +1,55 @@
+#Nombre:Katherine Campo Jiménez
+#Programa:Ingenieria de sistemas
+#Centro:CEAD Palmira
+#Grupo:213022_558
+#
+# Problema 2 - Promoción en el menú de un restaurante
+# Formato de cada fila de la matriz: [Nombre del producto, Categoría, Precio base]
+menu = [
+    ["Bandeja Paisa", "Platos Fuertes", 32000],
+    ["Sancocho de Gallina", "Platos Fuertes", 22000],
+    ["Jugo Natural en Leche", "Bebidas", 9000],
+    ["Limonada de Coco", "Bebidas", 28000],
+    ["Torta de Chocolate", "Postres", 14000],
+    ["Empanadas x6", "Entradas", 18000],
+]
+
+categoria_objetivo = "Platos Fuertes"
+umbral_precio = 25000
+
+
+def calcular_precio_final(precio_base, categoria, categoria_objetivo, umbral_precio):
+    """Aplica el 15% de descuento si pertenece a la categoría objetivo y supera el umbral."""
+    cumple_categoria = categoria.strip().lower() == categoria_objetivo.strip().lower()
+    cumple_precio = precio_base > umbral_precio
+
+    if cumple_categoria and cumple_precio:
+        return precio_base * 0.85
+    return precio_base
+
+
+def mostrar_menu(menu, categoria_objetivo, umbral_precio):
+    """Muestra el nombre del producto, su precio base y su precio final."""
+    print("\n=== REPORTE DE PROMOCION (15% DESC.) ===")
+    print(f"Categoria objetivo: {categoria_objetivo} | Umbral: {umbral_precio}\n")
+
+    for producto in menu:
+        nombre = producto[0]
+        categoria = producto[1]
+        precio_base = producto[2]
+        precio_final = calcular_precio_final(
+            precio_base, categoria, categoria_objetivo, umbral_precio
+        )
+
+        print(f"Producto: {nombre}")
+        print(f"  Precio base:  {precio_base}")
+        print(f"  Precio final: {precio_final}")
+        print("-" * 35)
+
+
+def main():
+    mostrar_menu(menu, categoria_objetivo, umbral_precio)
+
+
+if __name__ == "__main__":
+    main()
